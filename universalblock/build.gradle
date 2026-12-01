@@ -1,0 +1,58 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.universalblock'
+version = '1.1.0'
+
+def paperApiVersion = providers.gradleProperty('paperApiVersion')
+        .orElse('26.1.2.build.72-stable')
+def protocolLibJar = providers.gradleProperty('protocolLibJar')
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+    maven { url = 'https://maven.maxhenkel.de/repository/public' }
+}
+
+dependencies {
+    // 26.1.2 is the minimum. Pass -PpaperApiVersion=... to check against 26.2 too.
+    compileOnly "io.papermc.paper:paper-api:${paperApiVersion.get()}"
+
+    // Simple Voice Chat ships its own API at runtime.
+    compileOnly 'de.maxhenkel.voicechat:voicechat-api:2.6.20'
+
+    // The public API didn't change since 5.4, but 26.x servers need the ProtocolLib dev build.
+    // Point -PprotocolLibJar at that jar if you want to compile against it.
+    if (protocolLibJar.isPresent()) {
+        compileOnly files(protocolLibJar.get())
+    } else {
+        compileOnly 'net.dmulloy2:ProtocolLib:5.4.0'
+    }
+
+    implementation 'org.xerial:sqlite-jdbc:3.53.1.0'
+}
+
+tasks.named('compileJava') {
+    options.encoding = 'UTF-8'
+    options.release = 25
+    options.compilerArgs += ['-Xlint:all', '-Xlint:-processing']
+}
+
+tasks.named('processResources') {
+    def props = [version: project.version]
+    inputs.properties(props)
+    filesMatching('plugin.yml') {
+        expand(props)
+    }
+}
+
+// Fat jar with the SQLite driver inside. No relocation needed, every Bukkit plugin
+// gets its own classloader.
+tasks.named('jar') {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'module-info.class'
+}

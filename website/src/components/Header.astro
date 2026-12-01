@@ -1,0 +1,210 @@
+---
+/** Top bar: breadcrumbs on the left, search (Ctrl/⌘ K) on the right. */
+import Icon from './Icon.astro';
+import { getOrigin } from '../data/origins';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+type Crumb = { label: string; href?: string };
+
+function crumbsFor(p: string): Crumb[] {
+  if (p === '/') return [{ label: 'Home' }];
+  if (p === '/wiki') return [{ label: 'Wiki' }];
+  if (p === '/tutorials') return [{ label: 'Tutorials' }];
+  if (p === '/changelog') return [{ label: 'Changelog' }];
+
+  const wikiMap: Record<string, string> = {
+    origins: 'Origins',
+    enchantments: 'Enchantments',
+    features: 'Features',
+    compatibility: 'Compatibility',
+  };
+  if (p.startsWith('/wiki/')) {
+    const seg = p.split('/')[2];
+    return [{ label: 'Wiki', href: '/wiki' }, { label: wikiMap[seg] ?? seg }];
+  }
+  if (p.startsWith('/origins/')) {
+    const slug = p.split('/')[2];
+    const o = getOrigin(slug);
+    return [
+      { label: 'Wiki', href: '/wiki' },
+      { label: 'Origins', href: '/wiki/origins' },
+      { label: o ? o.name : slug },
+    ];
+  }
+  return [{ label: 'Docs' }];
+}
+
+const crumbs = crumbsFor(path);
+---
+
+<header class="topbar">
+  <div class="tb-left">
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Open menu" aria-controls="sidebar">
+      <Icon name="menu" size={18} />
+    </button>
+
+    <nav class="crumbs" aria-label="Breadcrumbs">
+      <a href="/" class="crumb-root" aria-label="Home"><Icon name="feather" size={14} /></a>
+      {
+        crumbs.map((c) => (
+          <>
+            <span class="slash">/</span>
+            {c.href ? (
+              <a href={c.href} class="crumb">
+                {c.label}
+              </a>
+            ) : (
+              <span class="crumb current">{c.label}</span>
+            )}
+          </>
+        ))
+      }
+    </nav>
+  </div>
+
+  <button class="cmdk" type="button" id="cmdk-open" aria-label="Search (Ctrl K)">
+    <Icon name="search" size={15} />
+    <span class="cmdk-text">Search</span>
+    <span class="cmdk-keys">
+      <span class="kbd">Ctrl</span><span class="kbd">K</span>
+    </span>
+  </button>
+</header>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: var(--topbar-h);
+    padding-inline: clamp(1rem, 3vw, 1.5rem);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tb-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: var(--text-dim);
+    background: transparent;
+    border: 1px solid var(--line-2);
+    cursor: pointer;
+    transition:
+      color var(--t),
+      border-color var(--t);
+  }
+  .nav-toggle:hover {
+    color: var(--text);
+    border-color: var(--line-3);
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+  .crumb-root {
+    display: inline-flex;
+    color: var(--text-faint);
+    transition: color var(--t);
+  }
+  .crumb-root:hover {
+    color: var(--gold);
+  }
+  .slash {
+    color: var(--text-mute);
+  }
+  .crumb {
+    color: var(--text-faint);
+    white-space: nowrap;
+    transition: color var(--t);
+  }
+  a.crumb:hover {
+    color: var(--text-dim);
+  }
+  .crumb.current {
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---- Command-palette trigger ---- */
+  .cmdk {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: 32px;
+    padding: 0 0.55rem 0 0.7rem;
+    color: var(--text-faint);
+    background: var(--panel);
+    border: 1px solid var(--line-2);
+    cursor: pointer;
+    transition:
+      color var(--t),
+      border-color var(--t);
+  }
+  .cmdk:hover {
+    color: var(--text-dim);
+    border-color: var(--line-3);
+  }
+  .cmdk-text {
+    font-size: 0.8rem;
+  }
+  .cmdk-keys {
+    display: inline-flex;
+    gap: 0.2rem;
+  }
+
+  @media (max-width: 900px) {
+    .nav-toggle {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 560px) {
+    .cmdk-text {
+      display: none;
+    }
+    .cmdk {
+      padding-inline: 0.5rem;
+    }
+  }
+  @media (max-width: 420px) {
+    .crumbs .crumb:not(.current),
+    .crumbs .slash:first-of-type {
+      display: none;
+    }
+  }
+</style>
+<script>
+  // Sidebar toggle on mobile.
+  const toggle = document.getElementById('nav-toggle');
+  const root = document.documentElement;
+  const closeNav = () => root.removeAttribute('data-nav-open');
+  toggle?.addEventListener('click', () => {
+    if (root.hasAttribute('data-nav-open')) closeNav();
+    else root.setAttribute('data-nav-open', '');
+  });
+  document.querySelector('.nav-scrim')?.addEventListener('click', closeNav);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeNav();
+  });
+</script>

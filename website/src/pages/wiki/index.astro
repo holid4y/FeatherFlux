@@ -1,0 +1,128 @@
+---
+import Base from '../../layouts/Base.astro';
+import { origins } from '../../data/origins';
+import { enchantmentCount } from '../../data/enchantments';
+import { featureCount } from '../../data/features';
+import { compatCount } from '../../data/compat';
+
+const sections = [
+  { n: '01', name: 'Origins', count: origins.length, href: '/wiki/origins', desc: 'All 21 origins, each with its own powers, weaknesses and progression from level 1 to 10.' },
+  { n: '02', name: 'Enchantments', count: enchantmentCount, href: '/wiki/enchantments', desc: 'The custom enchantments (ExcellentEnchants): what they do, what they go on and where to get them.' },
+  { n: '03', name: 'Features', count: featureCount, href: '/wiki/features', desc: 'Plugin commands and extras: homes, TPA, Blocker, waystones, graves and media.' },
+  { n: '04', name: 'Compatibility', count: compatCount, href: '/wiki/compatibility', desc: 'Client side mods, editions and versions that work, if you want to build your own modpack.' },
+];
+---
+
+<Base
+  title="Wiki"
+  description={`Feather Flux wiki: the ${origins.length} origins and ${enchantmentCount} custom enchantments.`}
+>
+  <div class="container">
+    <header class="doc-head">
+      <span class="eyebrow">Knowledge Base / Wiki</span>
+      <h1>Wiki</h1>
+      <p class="lead">
+        Everything about the server. The search (Ctrl K) works across all of it.
+      </p>
+    </header>
+
+    <nav class="toc" aria-label="Wiki sections">
+      {
+        sections.map((s) => (
+          <a class="toc-row" href={s.href}>
+            <span class="toc-n">{s.n}</span>
+            <div class="toc-body">
+              <span class="toc-name">{s.name}</span>
+              <span class="toc-desc">{s.desc}</span>
+            </div>
+            <span class="toc-count">{s.count}</span>
+            <span class="toc-arr">→</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .doc-head .lead .kbd {
+    vertical-align: middle;
+    margin: 0 1px;
+  }
+  .toc {
+    border: 1px solid var(--line);
+  }
+  .toc-row {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr 3rem auto;
+    align-items: start;
+    gap: 1rem;
+    padding: 1.1rem 1.2rem;
+    border-bottom: 1px solid var(--line);
+    border-left: 2px solid transparent;
+    transition:
+      background var(--t),
+      border-color var(--t);
+  }
+  .toc-row:last-child {
+    border-bottom: 0;
+  }
+  .toc-row:hover {
+    background: var(--panel-2);
+    border-left-color: var(--gold);
+  }
+  .toc-n {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-mute);
+    padding-top: 0.15rem;
+  }
+  .toc-row:hover .toc-n {
+    color: var(--gold);
+  }
+  .toc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .toc-name {
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .toc-desc {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+  .toc-count {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--text-faint);
+    text-align: right;
+    padding-top: 0.1rem;
+  }
+  .toc-arr {
+    font-family: var(--font-mono);
+    color: var(--text-mute);
+    padding-top: 0.1rem;
+  }
+  .toc-row:hover .toc-arr {
+    color: var(--gold-bright);
+  }
+  @media (max-width: 560px) {
+    .toc-row {
+      grid-template-columns: 1.8rem 1fr auto;
+      gap: 0.5rem 0.9rem;
+    }
+    .toc-count {
+      grid-row: 1;
+      grid-column: 3;
+    }
+    .toc-arr {
+      display: none;
+    }
+  }
+</style>

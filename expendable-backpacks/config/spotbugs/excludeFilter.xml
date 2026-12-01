@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Suppress EI_EXPOSE_REP warnings - these are acceptable patterns in Bukkit plugins -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP" />
+    </Match>
+
+    <!-- Suppress EI_EXPOSE_REP2 warnings - these are acceptable patterns in Bukkit plugins -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP2" />
+    </Match>
+
+    <!-- Suppress EI_EXPOSE_STATIC_REP2 warnings - plugin singleton pattern is standard in Bukkit -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_STATIC_REP2" />
+    </Match>
+
+    <!-- Suppress null pointer warnings for getCommand() in onEnable — commands are guaranteed
+         to be present if declared in plugin.yml -->
+    <Match>
+        <Class name="com.shweit.expendablebackpacks.ExpendableBackpacks" />
+        <Method name="onEnable" />
+        <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" />
+    </Match>
+
+    <!-- Suppress null pointer warning for getBackpackUUID — callers are expected to check
+         isBackpack() before calling this method -->
+    <Match>
+        <Class name="com.shweit.expendablebackpacks.items.BackpackItem" />
+        <Method name="getBackpackUUID" />
+        <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" />
+    </Match>
+
+    <!-- Suppress null pointer and redundant nullcheck warnings for BackpackCraftingListener.onCraft -->
+    <!-- SpotBugs has conflicting warnings about getMatrix() nullability -->
+    <Match>
+        <Class name="com.shweit.expendablebackpacks.listeners.BackpackCraftingListener" />
+        <Method name="onCraft" />
+        <Or>
+            <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE" />
+            <Bug pattern="RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE" />
+        </Or>
+    </Match>
+    <!-- FeatherFlux backpack code -->
+    <Match>
+        <Package name="com.shweit.expendablebackpacks.mochila" />
+        <Or>
+            <!-- setItemMeta's boolean is only false for a meta of the wrong type, which can't happen here -->
+            <Bug pattern="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT" />
+            <!-- note particles, nothing security related -->
+            <Bug pattern="PREDICTABLE_RANDOM" />
+            <!-- Bukkit calls event handlers on anonymous listeners through reflection -->
+            <Bug pattern="UMAC_UNCALLABLE_METHOD_OF_ANONYMOUS_CLASS" />
+        </Or>
+    </Match>
+
+    <!-- Data files with fixed names inside the plugin folder -->
+    <Match>
+        <Bug pattern="PATH_TRAVERSAL_IN" />
+    </Match>
+
+    <!-- BackpackManager can only fail on startup, before anything holds a reference to it -->
+    <Match>
+        <Class name="com.shweit.expendablebackpacks.storage.BackpackManager" />
+        <Bug pattern="CT_CONSTRUCTOR_THROW" />
+    </Match>
+</FindBugsFilter>

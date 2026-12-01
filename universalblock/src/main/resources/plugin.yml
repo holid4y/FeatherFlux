@@ -1,0 +1,39 @@
+name: UniversalBlock
+version: '${version}'
+main: com.universalblock.UniversalBlock
+api-version: '26.1.2'
+description: Lets each player pick what they want to hide about another player.
+author: holid4y
+website: https://github.com/holid4y/FeatherFlux
+
+# Optional integrations. Works fine without any of them.
+softdepend:
+  - Essentials
+  - TAB
+  - GSit
+  - InteractionVisualizer
+  - AxGraves
+  - ProtocolLib
+  - voicechat
+  - CoreProtect
+  - GriefPrevention
+
+commands:
+  block:
+    description: Abre a interface de bloqueio ou as configurações de um jogador.
+    usage: /block [jogador]
+    permission: universalblock.use
+    permission-message: "&cVocê não tem permissão para usar este comando."
+  unblock:
+    description: Remove todos os bloqueios aplicados a um jogador.
+    usage: /unblock <jogador>
+    permission: universalblock.use
+    permission-message: "&cVocê não tem permissão para usar este comando."
+
+permissions:
+  universalblock.use:
+    description: Permite usar os comandos de bloqueio.
+    default: true
+  universalblock.admin:
+    description: Permissão administrativa (recarregar, gerenciar).
+    default: op

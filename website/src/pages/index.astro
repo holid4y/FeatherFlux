@@ -1,0 +1,276 @@
+---
+import Base from '../layouts/Base.astro';
+import { origins } from '../data/origins';
+import { enchantmentCount } from '../data/enchantments';
+import { featureCount } from '../data/features';
+import { compatCount } from '../data/compat';
+import { tutorialCount } from '../data/tutorials';
+import { site } from '../data/site';
+
+const conn = [
+  { ed: 'Java', label: 'Main IP', value: site.connect.java.main },
+  { ed: 'Java', label: 'Backup IP', value: site.connect.java.secondary },
+  { ed: 'Bedrock', label: 'IP', value: site.connect.bedrock.ip },
+  { ed: 'Bedrock', label: 'Port', value: String(site.connect.bedrock.port) },
+];
+
+const toc = [
+  { n: '01', name: 'Origins', count: `${origins.length}`, href: '/wiki/origins', desc: 'All 21 origins: powers, weaknesses and progression from level 1 to 10.' },
+  { n: '02', name: 'Enchantments', count: `${enchantmentCount}`, href: '/wiki/enchantments', desc: 'Custom enchantments on top of the vanilla ones.' },
+  { n: '03', name: 'Features', count: `${featureCount}`, href: '/wiki/features', desc: 'Commands and extras: homes, TPA, Blocker, waystones, graves and media.' },
+  { n: '04', name: 'Compatibility', count: `${compatCount}`, href: '/wiki/compatibility', desc: 'Client side mods, editions and versions that work, if you want to build your own modpack.' },
+  { n: '05', name: 'Tutorials', count: `${tutorialCount}`, href: '/tutorials', desc: 'How to join and how to use the plugins and commands.' },
+  { n: '06', name: 'Changelog', count: '-', href: '/changelog', desc: 'What was added, changed and fixed in each version.' },
+];
+---
+
+<Base>
+  <div class="container">
+    <header class="doc-head">
+      <span class="eyebrow">Overview</span>
+      <h1>Feather Flux</h1>
+      <p class="lead">{site.description}</p>
+      <div class="spec">
+        <span class="tag">Java + Bedrock</span>
+        <span class="tag">MC {site.meta.version}</span>
+        <span class="tag">v{site.meta.build}</span>
+      </div>
+    </header>
+
+    <!-- Join -->
+    <section class="section-label">
+      <span class="sq"></span>
+      <h2>Join</h2>
+    </section>
+
+    <div class="conn panel">
+      {
+        conn.map((c) => (
+          <div class="conn-row">
+            <span class="conn-ed">{c.ed}</span>
+            <span class="conn-label">{c.label}</span>
+            <code class="conn-val">{c.value}</code>
+            <button class="copy-btn" type="button" data-copy={c.value} aria-label={`Copy ${c.ed} ${c.label}`}>
+              <span class="copy-text">Copy</span>
+            </button>
+          </div>
+        ))
+      }
+    </div>
+    <p class="conn-note">
+      These are the server addresses.
+      <a href="/tutorials#joining">Here's how to join</a>, or ask on
+      <a href={site.discord} target="_blank" rel="noopener">Discord</a> if you get stuck.
+    </p>
+
+    <!-- Index -->
+    <section class="section-label">
+      <span class="sq"></span>
+      <h2>What's here</h2>
+    </section>
+
+    <nav class="toc" aria-label="Docs sections">
+      {
+        toc.map((t) => (
+          <a class="toc-row" href={t.href}>
+            <span class="toc-n">{t.n}</span>
+            <span class="toc-name">{t.name}</span>
+            <span class="toc-desc">{t.desc}</span>
+            <span class="toc-arr">→</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const val = btn.getAttribute('data-copy');
+      if (!val) return;
+      try {
+        await navigator.clipboard.writeText(val.trim());
+        const label = btn.querySelector('.copy-text');
+        if (label) {
+          const prev = label.textContent;
+          label.textContent = 'Copied';
+          btn.classList.add('done');
+          setTimeout(() => {
+            label.textContent = prev;
+            btn.classList.remove('done');
+          }, 1500);
+        }
+      } catch {
+        /* no clipboard access */
+      }
+    });
+  });
+</script>
+
+<style>
+  .spec {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.3rem;
+  }
+
+  /* ---- Conexão ---- */
+  .conn {
+    display: flex;
+    flex-direction: column;
+  }
+  .conn-row {
+    display: grid;
+    grid-template-columns: 5.5rem 8rem 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .conn-row:last-child {
+    border-bottom: 0;
+  }
+  .conn-ed {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .conn-label {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+  }
+  .conn-val {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--gold-bright);
+    overflow-wrap: anywhere;
+  }
+  .copy-btn {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    background: transparent;
+    border: 1px solid var(--line-2);
+    padding: 0.35rem 0.6rem;
+    cursor: pointer;
+    transition:
+      color var(--t),
+      border-color var(--t);
+  }
+  .copy-btn:hover {
+    color: var(--text);
+    border-color: var(--line-3);
+  }
+  .copy-btn.done {
+    color: var(--green);
+    border-color: color-mix(in srgb, var(--green) 50%, transparent);
+  }
+  .conn-note {
+    margin-top: 0.9rem;
+    font-size: 0.84rem;
+    color: var(--text-faint);
+  }
+  .conn-note a {
+    color: var(--gold-bright);
+  }
+  .conn-note a:hover {
+    text-decoration: underline;
+  }
+
+  /* ---- Índice (TOC) ---- */
+  .toc {
+    border: 1px solid var(--line);
+  }
+  .toc-row {
+    display: grid;
+    grid-template-columns: 2rem 11rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    border-left: 2px solid transparent;
+    transition:
+      background var(--t),
+      border-color var(--t);
+  }
+  .toc-row:last-child {
+    border-bottom: 0;
+  }
+  .toc-row:hover {
+    background: var(--panel-2);
+    border-left-color: var(--gold);
+  }
+  .toc-n {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-mute);
+  }
+  .toc-row:hover .toc-n {
+    color: var(--gold);
+  }
+  .toc-name {
+    font-size: 0.98rem;
+    font-weight: 550;
+  }
+  .toc-desc {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    line-height: 1.45;
+  }
+  .toc-arr {
+    font-family: var(--font-mono);
+    color: var(--text-mute);
+  }
+  .toc-row:hover .toc-arr {
+    color: var(--gold-bright);
+  }
+
+  @media (max-width: 720px) {
+    .conn-row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        'ed ed'
+        'label copy'
+        'val val';
+      gap: 0.4rem 0.9rem;
+    }
+    .conn-ed {
+      grid-area: ed;
+    }
+    .conn-label {
+      grid-area: label;
+    }
+    .copy-btn {
+      grid-area: copy;
+      justify-self: end;
+    }
+    .conn-val {
+      grid-area: val;
+    }
+    .toc-row {
+      grid-template-columns: 1.6rem 1fr;
+      grid-template-areas:
+        'n name'
+        'desc desc';
+      gap: 0.35rem 0.9rem;
+    }
+    .toc-n {
+      grid-area: n;
+    }
+    .toc-name {
+      grid-area: name;
+    }
+    .toc-desc {
+      grid-area: desc;
+    }
+    .toc-arr {
+      display: none;
+    }
+  }
+</style>

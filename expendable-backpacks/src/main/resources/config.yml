@@ -1,0 +1,86 @@
+# ================================================================
+# Expendable Backpacks Configuration
+# A comprehensive backpack system with progressive tiers
+# ================================================================
+
+# ---------------------------
+# Starter Backpack Settings
+# ---------------------------
+
+# ---------------------------
+# Inception Settings
+# ---------------------------
+
+# Allow players to place backpacks inside other backpacks
+# Set to 'true' to enable the "Inception" mode, 'false' to disable
+# Default: false
+allow-backpack-inception: false
+
+# ---------------------------
+# Starter Backpack Settings
+# ---------------------------
+
+# Give a Leather Backpack to players when they first join the server
+# Set to 'true' to enable, 'false' to disable
+# Default: false
+give-backpack-on-first-join: false
+
+# Message sent to players when they receive their starter backpack
+# Use & for color codes (e.g., &a for green, &6 for gold)
+# Set to empty string ("") to disable the message
+starter-backpack-message: "&7Welcome! You've been given a &7Leather Backpack &7to get started. Right-click to open!"
+
+# ================================================================
+# FeatherFlux: personal backpack and upgrade tree
+# ================================================================
+
+# Original Expendable Backpacks features. On FeatherFlux everyone has a single backpack
+# locked to the hotbar, so the recipes and placeable backpacks are turned off.
+recipes-enabled: false
+placement-enabled: false
+
+mochila:
+  enabled: true
+  # Hotbar slot the backpack is locked to (0 = first, 8 = last).
+  slot: 8
+  # Shulker boxes don't go in any backpack.
+  block-shulker-boxes: true
+  # Size per origin level. Uses the highest level the player ever reached in any origin
+  # (read from fluxorigins:max_level), and the backpack never shrinks.
+  capacity:
+    LEATHER: 1
+    COPPER: 3
+    IRON: 5
+    GOLD: 7
+    DIAMOND: 9
+    NETHERITE: 10
+  upgrades:
+    coletor:
+      level: 2
+    reabastecer:
+      level: 4
+    bolso-de-pesca:
+      level: 3
+      fish: 15
+    saqueador:
+      level: 3
+      chests: 10
+    adega:
+      level: 5
+      drinks: 5
+      # 0.5 = half the speed of a barrel. Only ages while the owner is online.
+      speed: 0.5
+    toca-discos:
+      level: 2
+      discs: 1
+  # Backpack on the player's back (Java only). Off by default: it clips through capes and shows in first person.
+  visual:
+    enabled: false
+    show-to-owner: true
+    # Size of the head (a 0.5 block cube): width, height, depth.
+    scale: [0.9, 1.0, 0.55]
+    # Where the top of the backpack sits relative to the top of the player: side, height, front
+    # (negative = back). -0.4 puts it between the shoulders and the waist.
+    offset: [0.0, -0.4, -0.27]
+    # Degrees added to the body direction. With 0 the front of the texture faces backwards.
+    yaw: 0.0

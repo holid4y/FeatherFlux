@@ -1,0 +1,70 @@
+# =========================================================
+# UniversalBlock config
+# =========================================================
+# Every message supports '&' color codes.
+# Placeholders depend on the message, see the comments.
+
+# Prefix for plugin messages.
+prefixo: "&8[&bUniversalBlock&8] &r"
+
+# GUI sounds.
+# Use namespaced sound keys (e.g. minecraft:ui.button.click).
+sons:
+  ativado: true
+  # Turning an option on.
+  ligar: "minecraft:block.note_block.pling"
+  # Turning an option off.
+  desligar: "minecraft:block.note_block.bass"
+  # Changing page / opening a menu.
+  clique: "minecraft:ui.button.click"
+
+# SQLite database.
+banco:
+  arquivo: "bloqueios.db"
+
+# GUI.
+gui:
+  titulo-lista: "&8Bloquear Jogador"
+  titulo-config: "&8Bloqueio &7- &f%jogador%"
+  titulo-pesquisa: "&8Pesquisar jogador"
+  # Heads per page (max 45).
+  jogadores-por-pagina: 45
+
+# Messages.
+mensagens:
+  sem-permissao: "&cVocê não tem permissão para fazer isso."
+  apenas-jogadores: "&cApenas jogadores podem usar este comando."
+  jogador-nao-encontrado: "&cJogador &f%jogador% &cnão encontrado."
+  nao-pode-bloquear-si: "&cVocê não pode bloquear a si mesmo."
+  # %jogador% = target
+  desbloqueado: "&aVocê removeu todos os bloqueios de &f%jogador%&a."
+  sem-bloqueios: "&7Você não tem bloqueios ativos contra &f%jogador%&7."
+  # %jogador% = target, %opcao% = option name
+  opcao-ativada: "&aBloqueio &f%opcao% &aativado para &f%jogador%&a."
+  opcao-desativada: "&cBloqueio &f%opcao% &cdesativado para &f%jogador%&c."
+  opcao-dependente: "&c%opcao% é mantido ativo por &f%requisito%&c. Desative essa opção primeiro."
+  # Sent to someone trying to DM a player who blocked them.
+  dm-bloqueada: "&cVocê não pode enviar mensagens privadas para este jogador."
+  # Sent to someone trying to teleport to a player who blocked them.
+  tp-bloqueado: "&cVocê não pode enviar pedidos de teleporte para este jogador."
+  trade-bloqueado: "&cVocê não pode enviar pedidos de troca para este jogador."
+  party-bloqueado: "&cVocê não pode enviar convites de grupo para este jogador."
+  # Opening a container involved in a block (CoreProtect/GriefPrevention).
+  container-bloqueado: "&cVocê não pode interagir com os containers deste jogador."
+  # Interacting inside a blocked player's claim (GriefPrevention).
+  claim-bloqueado: "&cVocê não pode interagir com o terreno deste jogador."
+  # Walking into a blocked player's claim (GriefPrevention).
+  claim-entrada-bloqueada: "&cVocê não pode entrar no terreno deste jogador."
+  reload: "&aConfiguração recarregada com sucesso."
+
+# CoreProtect integration (container blocking).
+coreprotect:
+  # How far back (in seconds) to look for who placed the container.
+  # Default is about 5 years. Raise it if your server is older than that.
+  lookback-seconds: 157680000
+
+# Careful attribution for packets/visuals that don't say which player caused them.
+integracoes:
+  raio-atribuicao-sons: 1.5
+  raio-atribuicao-particulas: 1.5
+  raio-atribuicao-interaction-visualizer: 3.0

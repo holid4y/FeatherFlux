@@ -1,0 +1,19 @@
+name: FluxOrigins
+version: "${version}"
+main: net.featherflux.origins.FluxOrigins
+api-version: "26.2"
+description: Origins for Paper 26.2, pick a creature and play with its powers and weaknesses
+authors: [holid4y]
+# "voicechat" is Simple Voice Chat's registered plugin name.
+softdepend: [AxGraves, GriefPrevention, voicechat, PlaceholderAPI, WorldGuard, LuckPerms]
+commands:
+  origin:
+    description: Gerencie sua origem
+    usage: /origin [set|reset|info|reload|addxp|setlevel|debug] [jogador] [origem|valor]
+permissions:
+  fluxorigins.select:
+    description: Permite abrir o menu de seleção de origem e ver informações
+    default: true
+  fluxorigins.admin:
+    description: Permite gerenciar as origens de outros jogadores
+    default: op

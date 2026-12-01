@@ -1,0 +1,79 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import WikiTabs from '../../../components/WikiTabs.astro';
+import OriginCard from '../../../components/OriginCard.astro';
+import { origins, type Origin } from '../../../data/origins';
+
+// Everything searchable about an origin, so searching "fly" or "water" finds it.
+const originSearch = (o: Origin) =>
+  [o.name, o.group, o.category, o.playstyle, o.diet, o.tagline, ...o.pros, ...o.cons]
+    .join(' ')
+    .toLowerCase();
+---
+
+<Base
+  title="Origins · Wiki"
+  description={`The ${origins.length} Feather Flux origins: powers, weaknesses, playstyle and progression.`}
+>
+  <div class="container">
+    <header class="doc-head">
+      <span class="eyebrow">Wiki / Origins</span>
+      <h1>Origins</h1>
+      <p class="lead">
+        There are {origins.length} origins, each with its own powers, weaknesses and progression
+        from level 1 to 10. Search or open any of them for the details.
+      </p>
+    </header>
+    <WikiTabs active="origins" />
+  </div>
+
+  <div class="tools">
+    <div class="container tools-inner">
+      <label class="search-wrap">
+        <Icon name="search" size={17} />
+        <input
+          id="wiki-search"
+          type="search"
+          placeholder="Search an origin or power (fly, water, stealth…)"
+          autocomplete="off"
+          aria-label="Search origins"
+        />
+      </label>
+    </div>
+  </div>
+
+  <section class="container">
+    <div class="wiki-grid" id="origins-grid">
+      {origins.map((o) => <OriginCard origin={o} search={originSearch(o)} />)}
+    </div>
+    <p class="empty" id="empty" hidden>No origin found. Try another word.</p>
+  </section>
+</Base>
+
+<script>
+  const search = document.getElementById('wiki-search') as HTMLInputElement | null;
+  const cards = [...document.querySelectorAll<HTMLElement>('#origins-grid .origin-card')];
+  const empty = document.getElementById('empty');
+
+  const apply = () => {
+    const t = (search?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((card) => {
+      const show = !t || (card.dataset.search || '').includes(t);
+      card.classList.toggle('is-hidden', !show);
+      if (show) shown++;
+    });
+    if (empty) (empty as HTMLElement).hidden = shown !== 0;
+  };
+
+  search?.addEventListener('input', apply);
+</script>
+
+<style>
+  .wiki-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+    gap: 0.7rem;
+  }
+</style>
