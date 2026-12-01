@@ -1,3 +1,5 @@
+![FeatherFlux](https://i.postimg.cc/T3C8mNhm/Glowing-Golden-Feather-on-Grid.png)
+
 # FeatherFlux
 
 These are the plugins I made for FeatherFlux, a small Minecraft server I run for my friends.
